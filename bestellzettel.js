@@ -9,7 +9,7 @@
   var CACHE_TTL = 10 * 60 * 1000;
   var KEY_STATE = 'ew_zettel_v1';
   var KEY_CACHE = 'ew_sheet_v1';
-  var ORDER = ['Rehwild', 'Schwarzwild', 'Damwild', 'Rotwild', 'Gewürze'];
+  var ORDER = ['Rehwild', 'Schwarzwild', 'Damwild', 'Rotwild'];
 
   var FALLBACK = [
     ['Rehwild', 'Rückenfilet', 49.9, 'kg'],
@@ -44,11 +44,7 @@
     ['Rotwild', 'Schulterbraten', 18.9, 'kg'],
     ['Rotwild', 'Gulasch', 20.33, 'kg'],
     ['Rotwild', 'Nackensteak', 20.9, 'kg'],
-    ['Rotwild', 'Rollbraten', 25.9, 'kg'],
-    ['Gewürze', 'Waidmanns Würze (Wildsteak Gewürz)', 6.9, '100 g'],
-    ['Gewürze', 'Spessart BBQ (Barbecue Gewürz)', 6.9, '100 g'],
-    ['Gewürze', 'Waldgeister Gewürz (Naturgewürz mit Pilzen)', 7.9, '100 g'],
-    ['Gewürze', 'Gewürzt & eingelegt', null, '', 'auf Anfrage']
+    ['Rotwild', 'Rollbraten', 25.9, 'kg']
   ];
 
   var items = [];
@@ -384,7 +380,7 @@
     out.push('Hallo Anton, hier ist ' + name + '. Ich bestelle verbindlich:');
     lines.forEach(function (l) {
       var it = itemsById[l.id];
-      var label = it.wildart === 'Gewürze' ? it.name : it.wildart + ' ' + it.name;
+      var label = it.wildart + ' ' + it.name;
       var priceStr = it.unit === 'kg' ? '(ca. ' + fmtEur(lineTotal(it, l.qty)) + ')' : '(' + fmtEur(lineTotal(it, l.qty)) + ')';
       out.push('– ' + label + ', ' + fmtQty(it, l.qty) + ' ' + priceStr);
     });
@@ -904,16 +900,14 @@
     return String(spec || '').split(',').map(function (part) {
       var p = part.trim().split(':');
       if (!p[0]) return null;
-      var g = (p[1] || '').trim();
-      if (g === 'spice') return { id: p[0], spice: true };
-      var n = parseFloat(g);
+      var n = parseFloat((p[1] || '').trim());
       return n > 0 ? { id: p[0], perPerson: n } : null;
     }).filter(Boolean);
   }
 
   function itemLabel(it, fallback) {
     if (!it) return fallback;
-    return it.wildart === 'Gewürze' ? it.name : it.wildart + ' ' + it.name;
+    return it.wildart + ' ' + it.name;
   }
 
   function toast(msg) {
@@ -946,17 +940,9 @@
       var nameNode = el('span', { class: 'bz-rp-name' });
       var subNode = el('span', { class: 'bz-rp-sub' });
       var priceNode = el('span', { class: 'bz-rp-price' });
-      var box = null;
-      var main;
-      if (s.spice) {
-        box = el('input', { type: 'checkbox', id: uid + '-' + s.id, checked: true });
-        box.addEventListener('change', render);
-        main = el('label', { class: 'bz-rp-check', for: box.id }, [box, el('span', null, [nameNode, subNode])]);
-      } else {
-        main = el('span', { class: 'bz-rp-main' }, [nameNode, subNode]);
-      }
+      var main = el('span', { class: 'bz-rp-main' }, [nameNode, subNode]);
       var li = el('li', { class: 'bz-rp-row' }, [main, priceNode]);
-      return { s: s, li: li, name: nameNode, sub: subNode, price: priceNode, box: box, it: null, qty: 0 };
+      return { s: s, li: li, name: nameNode, sub: subNode, price: priceNode, it: null, qty: 0 };
     });
     var ul = el('ul', { class: 'bz-rp-rows' }, rows.map(function (r) { return r.li; }));
 
@@ -989,19 +975,12 @@
           r.li.classList.add('bz-off');
           r.sub.textContent = 'aktuell nicht verfügbar';
           r.price.textContent = '';
-          if (r.box) r.box.disabled = true;
-          if (!r.s.spice) missing.push(itemLabel(it, r.s.id));
+          missing.push(itemLabel(it, r.s.id));
           return;
         }
         r.li.classList.remove('bz-off');
-        if (r.s.spice) {
-          r.box.disabled = false;
-          r.qty = r.box.checked ? 1 : 0;
-          r.sub.textContent = '1 × 100 g';
-        } else {
-          r.qty = roundQty(it, persons * r.s.perPerson / 1000);
-          r.sub.textContent = fmtQty(it, r.qty) + ' (' + persons + ' × ' + r.s.perPerson + ' g)';
-        }
+        r.qty = roundQty(it, persons * r.s.perPerson / 1000);
+        r.sub.textContent = fmtQty(it, r.qty) + ' (' + persons + ' × ' + r.s.perPerson + ' g)';
         if (r.qty > 0) {
           var lt = lineTotal(it, r.qty);
           sum += lt;
@@ -1109,7 +1088,7 @@
     dataReady = loadData().then(function (data) {
       items = data.items.map(function (raw) {
         return raw.id ? raw : makeItem(raw.wildart, raw.name, raw.price, raw.unit, raw.note, raw.available);
-      });
+      }).filter(function (it) { return ORDER.indexOf(it.wildart) !== -1; });
       items.sort(function (a, b) {
         var ia = ORDER.indexOf(a.wildart), ib = ORDER.indexOf(b.wildart);
         if (ia === -1) ia = 99; if (ib === -1) ib = 99;
