@@ -91,7 +91,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&display=swap" rel="stylesheet" />
   <script>(function(){var d=new Date(),m=d.getMonth()+1;if(!(m===11||(m===12&&d.getDate()<=24)))document.documentElement.classList.add('ew-off-season');})();</script>
-  <link rel="stylesheet" href="/bestellzettel.css?v=20261217d" />
+  <link rel="stylesheet" href="/bestellzettel.css?v=20261217e" />
   <style>
     :root {
       --forest:     #141a10;
@@ -343,30 +343,6 @@
     }
     .story-text p em { color: var(--gold-light); font-style: italic; }
 
-    /* ── HANDARBEIT ───────────────────────── */
-    #handarbeit { background: var(--forest-mid); text-align: center; }
-    .handarbeit-grid {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 1.5rem; margin-top: 1rem;
-    }
-    @media (max-width: 700px) {
-      .handarbeit-grid { grid-template-columns: 1fr; }
-    }
-    .handarbeit-photo {
-      aspect-ratio: 4/5;
-      background: linear-gradient(135deg, #1e2c20, #172219);
-      background-size: cover; background-position: center;
-      position: relative; overflow: hidden;
-    }
-    .handarbeit-photo .caption {
-      position: absolute; bottom: 0; left: 0; right: 0;
-      padding: 1rem 1.2rem;
-      background: linear-gradient(to top, rgba(10,14,7,0.85), transparent);
-      font-family: 'Cinzel', serif; font-size: 0.76rem;
-      letter-spacing: 0.14em; color: var(--gold-light);
-      text-transform: uppercase; text-align: left;
-    }
-
     /* ── PRODUKTE ─────────────────────────── */
     #produkte { background: var(--forest); text-align: center; }
     .products-intro {
@@ -474,20 +450,6 @@
       background: linear-gradient(to top, rgba(14,20,9,0.55) 0%, transparent 60%);
     }
 
-    /* ── FEINSCHMECKER ─────────────────────── */
-    #feinschmecker {
-      background:
-        radial-gradient(ellipse at 0% 50%, rgba(212,168,75,0.06) 0%, transparent 60%),
-        var(--forest-mid);
-    }
-    .feinschmecker-grid {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 4rem; align-items: center;
-    }
-    @media (max-width: 700px) {
-      .feinschmecker-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-      .feinschmecker-grid .story-photo { order: -1; }
-    }
     /* ── KONTAKT ──────────────────────────── */
     #kontakt {
       background:
@@ -499,12 +461,8 @@
       max-width: 560px; margin: 0 auto 3rem;
       font-size: 1.15rem; line-height: 1.8; opacity: 0.92;
     }
-    .contact-zettel {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
-      gap: 0.6rem 1.2rem; margin: -1.2rem auto 2.2rem;
-      font-size: 1.15rem; opacity: 0.92;
-    }
-    .contact-zettel .btn-sm { margin-top: 0; }
+    .contact-ask { font-size: 1.1rem; opacity: 0.85; margin-bottom: 0.6rem; }
+    .contact-ask a { color: var(--gold-light); }
     .contact-buttons {
       display: flex; flex-wrap: wrap; gap: 1rem;
       justify-content: center; margin-bottom: 3rem;
@@ -790,24 +748,8 @@
         <div class="divider"></div>
         <p>Anton Krüger jagt im Spessart — einem der größten zusammenhängenden Waldgebiete Deutschlands. Was hier entsteht, ist kein Produkt. Es ist das Ergebnis von Respekt vor der Natur, handwerklichem Können und konsequenter Qualität.</p>
         <p>Kein Mastbetrieb. Kein Stress. Kein weiter Weg. Das Wild lebt frei, wird nachhaltig entnommen und <em>vakuumfrisch direkt zu Ihnen</em> gebracht.</p>
+        <p>Zerlegt und pariert wird von Hand, in unserer eigenen EU-zertifizierten Wildkammer. Kein Fließband, keine Massenware.</p>
         <p>Saisonales Angebot. Ehrliche Herkunft. Spessart pur.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="handarbeit">
-  <div class="container">
-    <p class="section-label reveal">Tradition</p>
-    <h2 class="section-title reveal">Echte<br><em>Handarbeit</em></h2>
-    <div class="divider center reveal"></div>
-    <p class="products-intro reveal">Zerlegt und pariert von Hand — kein Fließband, keine Massenware. Das Handwerk der Wildverarbeitung wird im Spessart seit Generationen weitergegeben, bis heute genauso sorgfältig wie damals.</p>
-    <div class="handarbeit-grid reveal">
-      <div class="handarbeit-photo" data-src="images/handarbeit-schnitt.jpg" role="img" aria-label="Handwerkliche Zerlegung von Wildfleisch aus dem Spessart">
-        <span class="caption">Frisch zerlegt, von Hand</span>
-      </div>
-      <div class="handarbeit-photo" data-src="images/handarbeit-historisch.jpg" role="img" aria-label="Historische Aufnahme der Wildverarbeitung – Tradition seit Generationen">
-        <span class="caption">Tradition seit Generationen</span>
       </div>
     </div>
   </div>
@@ -820,42 +762,17 @@
   </div>
 </div>
 
-<!-- FÜR FEINSCHMECKER -->
-<section id="feinschmecker">
-  <div class="container">
-    <div class="feinschmecker-grid reveal">
-      <div class="story-text">
-        <p class="section-label">Für Feinschmecker</p>
-        <h2 class="section-title">Wild trifft<br><em>Genuss</em></h2>
-        <div class="divider"></div>
-        <p>Aus unseren edlen Stücken lassen sich wunderbare Gerichte zaubern — wie hier ein deftiges Schwarzwild-Nackensteak mit Kräuterbutter.</p>
-      </div>
-      <div class="story-photo" data-src="images/feinschmecker-steak.jpg" role="img" aria-label="Schwarzwildsteak mit Kräuterbutter – Zubereitungsidee"></div>
-    </div>
-  </div>
-</section>
-
 <!-- KONTAKT -->
 <section id="kontakt">
   <div class="container">
     <p class="section-label reveal">Direktkauf</p>
     <h2 class="section-title reveal">Jetzt bestellen<br><em>direkt beim Jäger</em></h2>
     <div class="divider center reveal"></div>
-    <p class="contact-intro reveal">Saisonales Angebot, begrenzte Mengen. Schreib einfach — per WhatsApp oder Mail. Anton antwortet persönlich.</p>
-    <div class="contact-zettel reveal">
-      <span>Einkaufsliste schon gefüllt? Dann direkt senden:</span>
-      <button type="button" class="btn btn-mail btn-sm" data-bz-open="drawer">Einkaufsliste öffnen</button>
-    </div>
+    <p class="contact-intro reveal">Saisonales Angebot, begrenzte Mengen. Stell dir deine Einkaufsliste zusammen und schick sie ab. Anton bestätigt persönlich.</p>
     <div class="contact-buttons reveal">
-      <a href="https://wa.me/491754130040" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" aria-label="Edelwild per WhatsApp kontaktieren">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-        WhatsApp
-      </a>
-      <a href="mailto:anton@edelwild-krueger.de" class="btn btn-mail" aria-label="Edelwild per E-Mail kontaktieren">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-        E-Mail schreiben
-      </a>
+      <button type="button" class="btn btn-whatsapp" data-bz-open="drawer">Einkaufsliste öffnen</button>
     </div>
+    <p class="contact-ask reveal">Fragen? Ruf an oder schreib eine <a href="mailto:anton@edelwild-krueger.de">Mail</a>.</p>
     <p class="contact-phone reveal">
       <a href="tel:+491754130040" aria-label="Edelwild anrufen: 0175 413 0040">0175 413 0040</a>
     </p>
@@ -887,7 +804,7 @@
   <p class="footer-copy">EDELWILD · NATUR IN JEDEM BISSEN · SPESSART</p>
 </footer>
 
-<script defer src="/site.js?v=20261217d"></script>
-<script defer src="/bestellzettel.js?v=20261217d"></script>
+<script defer src="/site.js?v=20261217e"></script>
+<script defer src="/bestellzettel.js?v=20261217e"></script>
 </body>
 </html>
