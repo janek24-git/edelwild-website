@@ -25,6 +25,35 @@
       });
     }
 
+    var jump = document.querySelector('.jump[data-tabs]');
+    if (jump) {
+      var tabLinks = Array.prototype.slice.call(jump.querySelectorAll('a[href^="#"]'));
+      var tabIds = tabLinks.map(function (a) { return a.getAttribute('href').slice(1); });
+      var showTab = function (id) {
+        tabLinks.forEach(function (a, i) {
+          var on = tabIds[i] === id;
+          a.classList.toggle('is-active', on);
+          if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+          var sec = document.getElementById(tabIds[i]);
+          if (sec) sec.classList.toggle('is-active', on);
+        });
+      };
+      document.body.classList.add('ew-tabs');
+      var startId = location.hash.slice(1);
+      showTab(tabIds.indexOf(startId) !== -1 ? startId : tabIds[0]);
+      window.addEventListener('hashchange', function () {
+        var id = location.hash.slice(1);
+        if (tabIds.indexOf(id) !== -1) showTab(id);
+      });
+      tabLinks.forEach(function (a, i) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          showTab(tabIds[i]);
+          if (history.replaceState) history.replaceState(null, '', '#' + tabIds[i]);
+        });
+      });
+    }
+
     function loadBgImages() {
       document.querySelectorAll('[data-src]').forEach(function (el) {
         var src = el.dataset.src;

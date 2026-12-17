@@ -50,7 +50,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/bestellzettel.css?v=20261217a" />
+  <script>(function(){var d=new Date(),m=d.getMonth()+1;if(!(m===11||(m===12&&d.getDate()<=24)))document.documentElement.classList.add('ew-off-season');})();</script>
+  <link rel="stylesheet" href="/bestellzettel.css?v=20261217d" />
   <style>
     :root {
       --forest:     #141a10;
@@ -213,17 +214,14 @@
 </head>
 <body>
 
-<div class="bz-announce"><a href="/preise.html#weihnachten">Weihnachtsbraten vom Jäger aus dem Spessart · Jetzt für die Feiertage vormerken</a></div>
+<div class="bz-announce" data-season="weihnachten"><a href="/preise.html#weihnachten">Weihnachtsbraten vom Jäger aus dem Spessart · Jetzt für die Feiertage vormerken</a></div>
 
 <nav>
   <a href="/" class="nav-logo">EDELWILD</a>
   <ul class="nav-links">
     <li><a href="/#story">Über uns</a></li>
-    <li><a href="/#produkte">Produkte</a></li>
     <li><a href="/rezepte-weihnachten.html">Rezepte</a></li>
     <li><a href="/preise.html" class="nav-highlight">Preise</a></li>
-    <li><a href="/geschaeftskunden.html">Geschäftskunden</a></li>
-    <li><a href="/blog/">Blog</a></li>
     <li><a href="/#kontakt">Kontakt</a></li>
   </ul>
   <button class="nav-burger" id="nav-burger" aria-label="Menü öffnen">
@@ -328,6 +326,15 @@
 
 <footer>
   <p class="footer-wordmark">EDELWILD</p>
+  <ul class="footer-nav">
+    <li><a href="/#story">Über uns</a></li>
+    <li><a href="/preise.html">Preise</a></li>
+    <li><a href="/rezepte-weihnachten.html">Rezepte</a></li>
+    <li><a href="/geschaeftskunden.html">Geschäftskunden</a></li>
+    <li><a href="/blog/">Blog</a></li>
+    <li><a href="/#kontakt">Kontakt</a></li>
+    <li><a href="/#impressum">Impressum</a></li>
+  </ul>
   <p class="footer-copy">EDELWILD · NATUR IN JEDEM BISSEN · SPESSART</p>
 </footer>
 
@@ -349,6 +356,6 @@
     });
   }
 </script>
-<script defer src="/bestellzettel.js?v=20261217a"></script>
+<script defer src="/bestellzettel.js?v=20261217d"></script>
 </body>
 </html>
