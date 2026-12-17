@@ -830,12 +830,23 @@
       var w = table.getAttribute('data-bz-wildart');
       var list = byWildart(w);
       if (!list.length) return;
+      var top = (table.getAttribute('data-bz-top') || '').split('|').map(function (s) { return s.trim(); }).filter(Boolean);
+      var rank = function (it) { var i = top.indexOf(it.name); return i === -1 ? 99 : i; };
+      if (top.length) {
+        var pos = list.map(function (it, i) { return { it: it, i: i }; });
+        pos.sort(function (a, b) { return (rank(a.it) - rank(b.it)) || (a.i - b.i); });
+        list = pos.map(function (p) { return p.it; });
+      }
+      var more = 0;
       var tbody = table.querySelector('tbody') || table;
       clear(tbody);
       list.forEach(function (it) {
-        var tr = el('tr', { class: it.available ? '' : 'bz-off' });
+        var cls = [];
+        if (!it.available) cls.push('bz-off');
+        if (top.length && rank(it) === 99) { cls.push('bz-more'); more++; }
+        var tr = el('tr', { class: cls.join(' ') });
         var tdName = el('td', null, [it.name]);
-        if (it.sub) tdName.appendChild(el('span', { class: 'note' }, it.sub));
+        if (it.sub) tdName.appendChild(el('span', { class: 'note note-sub' }, it.sub));
         if (it.note) tdName.appendChild(el('span', { class: 'note' }, it.note));
         tr.appendChild(tdName);
         tr.appendChild(el('td', { class: 'price' }, fmtPriceLabel(it)));
@@ -849,6 +860,21 @@
         tr.appendChild(tdAct);
         tbody.appendChild(tr);
       });
+      var holder = table.parentNode;
+      var toggle = holder.querySelector('.bz-more-toggle');
+      if (!more) { table.classList.remove('bz-ready'); if (toggle) toggle.remove(); return; }
+      table.classList.add('bz-ready');
+      if (!toggle) {
+        toggle = el('button', { type: 'button', class: 'bz-more-toggle', 'aria-expanded': 'false' });
+        toggle.addEventListener('click', function () {
+          var open = table.classList.toggle('bz-show-all');
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+          toggle.textContent = open ? 'Weniger anzeigen' : toggle.getAttribute('data-label');
+        });
+        holder.appendChild(toggle);
+      }
+      toggle.setAttribute('data-label', 'Alle ' + list.length + ' Zuschnitte anzeigen');
+      if (!table.classList.contains('bz-show-all')) toggle.textContent = toggle.getAttribute('data-label');
     });
     var host = document.querySelector('.menu-body .container');
     var banners = infoBanners();
